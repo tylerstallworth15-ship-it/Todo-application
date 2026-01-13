@@ -1,13 +1,13 @@
-import React from "react";
-import ReactDom from "react-dom/client";
-import App from "./App";
-import { AppProvider } from "./contexts/AppProviders";
-import "./styles/global.css";
+import {useFilter } from "../contexts/FilterContext";
 
-ReactDom.createRoot(document.getElementaryById("root")).render(
-  <React.StrictMode>
-    <AppProviders>
-      <App />
-    </AppProviders>
-  </React.StrictMode>
-);
+export default function FilterButtons() {
+  const { setFilter } = useFilter();
+
+  return (
+    <div className="filter-buttons">
+      <button onClick={() => setFilter("all")}>All</button>
+      <button onClick={() => setFilter("active")}>Active</button>
+      <button onClick={() => setFilter("completed")}>Completed</button>
+    </div>
+  );
+}
